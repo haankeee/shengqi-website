@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { siteInfo } from '../data/site';
+---
+
+<BaseLayout title="联系询价" description="联系盛起机械，获取储气桶报价">
+  <section class="section">
+    <div class="container">
+      <SectionTitle title="联系询价" subtitle="填写表单，获取专属报价方案" />
+
+      <div class="contact-layout">
+        <div class="contact-form-wrap">
+          <InquiryForm />
+        </div>
+        <aside class="contact-info">
+          <h3>联系方式</h3>
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>{siteInfo.address}</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>{siteInfo.phone}</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <span>{siteInfo.email}</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 3rem;
+  align-items: start;
+}
+.contact-info h3 {
+  color: var(--color-white);
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--color-accent);
+  padding-bottom: 0.75rem;
+  display: inline-block;
+}
+.contact-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
