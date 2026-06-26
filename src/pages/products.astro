@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products';
+
+const categories = [...new Set(products.map(p => p.category))];
+---
+
+<BaseLayout title="产品中心" description="盛起机械车载储气桶全系列产品">
+  <section class="section">
+    <div class="container">
+      <SectionTitle title="产品中心" subtitle="全系列车载储气桶，满足不同改装需求" />
+
+      <!-- 分类过滤 -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-cat="all">全部</button>
+        {categories.map(cat => (
+          <button class="filter-btn" data-cat={cat}>{cat}</button>
+        ))}
+      </div>
+
+      <!-- 产品网格 -->
+      <div id="product-grid" class="grid-3">
+        {products.map(p => (
+          <div class="product-item" data-category={p.category}>
+            <ProductCard {...p} />
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align:center; margin-top:3rem;">
+        <p style="color:var(--color-text-muted);margin-bottom:1rem;">没有找到合适的产品？我们支持按需定制</p>
+        <a href="/contact" class="btn btn-primary">联系定制</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 2px solid var(--color-border);
+  padding: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--transition);
+}
+.filter-btn:hover,
+.filter-btn.active {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<script>
+  // 分类切换（仅此一处少量 JS）
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll<HTMLElement>('.product-item').forEach(item => {
+        item.style.display = cat === 'all' || item.dataset.category === cat ? '' : 'none';
+      });
+    });
+  });
+</script>

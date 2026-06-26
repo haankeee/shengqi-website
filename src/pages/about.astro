@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { siteInfo } from '../data/site';
+---
+
+<BaseLayout title="关于我们" description={`${siteInfo.company} — 公司介绍`}>
+  <section class="section">
+    <div class="container" style="max-width:800px;">
+      <SectionTitle title="关于我们" subtitle="安全储气，匠心制造" />
+
+      <div class="about-body">
+        <p class="about-lead">
+          {siteInfo.company}是一家专注于车载储气桶研发与制造的高新技术企业，
+          坐落于山东省高密市。公司致力于为汽车维修与改装行业提供安全、可靠、
+          高效的储气解决方案。
+        </p>
+
+        <div class="about-grid">
+          <div class="about-item">
+            <span class="about-item__num">15+</span>
+            <span class="about-item__label">年行业经验</span>
+          </div>
+          <div class="about-item">
+            <span class="about-item__num">5000+</span>
+            <span class="about-item__label">年产量（套）</span>
+          </div>
+          <div class="about-item">
+            <span class="about-item__num">300+</span>
+            <span class="about-item__label">合作客户</span>
+          </div>
+          <div class="about-item">
+            <span class="about-item__num">GB/T</span>
+            <span class="about-item__label">国家标准认证</span>
+          </div>
+        </div>
+
+        <h3>资质认证</h3>
+        <ul class="about-list">
+          <li>GB/T 17258 车用压缩天然气钢瓶</li>
+          <li>GB/T 17259 车用液化石油气钢瓶</li>
+          <li>TSG 21-2016 固定式压力容器安全技术监察规程</li>
+          <li>ISO 9001 质量管理体系认证</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.about-body {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+.about-lead {
+  font-size: 1.125rem;
+  color: var(--color-white);
+  margin-bottom: 3rem;
+  border-left: 4px solid var(--color-accent);
+  padding-left: 1.5rem;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.about-item {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.about-item__num {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.about-item__label {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+.about-body h3 {
+  color: var(--color-white);
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+.about-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+}
+.about-list li {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>

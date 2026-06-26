@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { cases } from '../data/cases';
+---
+
+<BaseLayout title="案例展示" description="盛起机械储气桶安装案例">
+  <section class="section">
+    <div class="container">
+      <SectionTitle title="案例展示" subtitle="真实客户，真实场景，真实效果" />
+      <div class="case-list">
+        {cases.map(c => <CaseCard {...c} />)}
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <p style="color:var(--color-text-muted);margin-bottom:1rem;">您的项目也将成为下一个案例</p>
+        <a href="/contact" class="btn btn-primary">提交需求</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+</style>
