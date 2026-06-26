@@ -1,0 +1,105 @@
+---
+const navItems = [
+  { label: '首页', href: '/' },
+  { label: '产品中心', href: '/products' },
+  { label: '关于我们', href: '/about' },
+  { label: '案例展示', href: '/cases' },
+];
+---
+
+<header class="header">
+  <div class="header__inner container">
+    <a href="/" class="header__logo">
+      <span class="header__logo-icon">◆</span>
+      <span class="header__logo-text">盛起机械</span>
+    </a>
+    <nav class="header__nav">
+      {navItems.map(item => (
+        <a href={item.href} class="header__link">{item.label}</a>
+      ))}
+    </nav>
+    <a href="/contact" class="btn btn-primary header__cta">立即询价</a>
+    <button class="header__burger" aria-label="菜单" id="burger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  background: rgba(26, 29, 34, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--color-border);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 2rem;
+}
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+.header__logo-icon {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+}
+.header__nav {
+  display: flex;
+  gap: 1.5rem;
+  flex: 1;
+  justify-content: center;
+}
+.header__link {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+.header__link:hover,
+.header__link.active {
+  color: var(--color-white);
+  border-bottom-color: var(--color-accent);
+}
+.header__cta {
+  white-space: nowrap;
+}
+.header__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  padding: 4px;
+}
+.header__burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-white);
+  transition: var(--transition);
+}
+
+@media (max-width: 768px) {
+  .header__nav,
+  .header__cta {
+    display: none;
+  }
+  .header__burger {
+    display: flex;
+  }
+}
+</style>

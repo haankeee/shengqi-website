@@ -1,0 +1,73 @@
+---
+import { siteInfo } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <span class="footer__logo">◆ 盛起机械</span>
+      <p class="footer__desc">专业车载储气桶制造商，为汽修与改装行业提供安全可靠的储气解决方案。</p>
+    </div>
+    <div class="footer__info">
+      <p>{siteInfo.company}</p>
+      <p>{siteInfo.address}</p>
+      <p>电话：{siteInfo.phone}</p>
+      <p>邮箱：{siteInfo.email}</p>
+    </div>
+    <div class="footer__bottom">
+      <p>© {new Date().getFullYear()} {siteInfo.company} 版权所有</p>
+      <p>鲁ICP备XXXXXXXX号</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer {
+  background: #14171B;
+  border-top: 3px solid var(--color-accent);
+  padding: 3rem 0 1.5rem;
+  margin-top: 4rem;
+}
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.footer__logo {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+.footer__desc {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  max-width: 320px;
+}
+.footer__info {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.footer__bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+</style>
