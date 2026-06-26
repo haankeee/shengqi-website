@@ -1,0 +1,82 @@
+---
+import type { Case } from '../types';
+
+const c = Astro.props as Case;
+---
+
+<article class="case-card">
+  <div class="case-card__img">
+    <img
+      src={c.images[0]}
+      alt={c.title}
+      loading="lazy"
+      width="600"
+      height="400"
+    />
+  </div>
+  <div class="case-card__body">
+    <span class="case-card__client">{c.client}</span>
+    <h3 class="case-card__title">{c.title}</h3>
+    <p class="case-card__desc">{c.description}</p>
+    <span class="case-card__product">使用产品：{c.product}</span>
+  </div>
+</article>
+
+<style>
+.case-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  overflow: hidden;
+  transition: border-color var(--transition);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.case-card:hover {
+  border-color: var(--color-accent);
+}
+.case-card__img {
+  background: #333;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.case-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case-card__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.case-card__client {
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.case-card__title {
+  color: var(--color-white);
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+.case-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.case-card__product {
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .case-card {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

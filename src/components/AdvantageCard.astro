@@ -1,0 +1,51 @@
+---
+import type { Advantage } from '../types';
+
+const { icon, title, description } = Astro.props as Advantage;
+---
+
+<div class="adv-card">
+  <div class="adv-card__icon">
+    <span class="adv-card__icon-inner">{icon}</span>
+  </div>
+  <h3 class="adv-card__title">{title}</h3>
+  <p class="adv-card__desc">{description}</p>
+</div>
+
+<style>
+.adv-card {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.adv-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+.adv-card__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+}
+.adv-card__icon-inner {
+  font-size: 1.5rem;
+  color: var(--color-accent);
+}
+.adv-card__title {
+  color: var(--color-white);
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+.adv-card__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+</style>

@@ -1,0 +1,102 @@
+---
+import type { Product } from '../types';
+
+const p = Astro.props as Product;
+---
+
+<article class="prod-card">
+  <div class="prod-card__img">
+    <img
+      src={p.image}
+      alt={p.model}
+      loading="lazy"
+      width="400"
+      height="300"
+    />
+    <span class="prod-card__category">{p.category}</span>
+  </div>
+  <div class="prod-card__body">
+    <h3 class="prod-card__model">{p.model}</h3>
+    <ul class="prod-card__specs">
+      <li><span>容量</span>{p.capacity}</li>
+      <li><span>压力</span>{p.pressure}</li>
+      <li><span>材质</span>{p.material}</li>
+      <li><span>认证</span>{p.certification}</li>
+    </ul>
+    <p class="prod-card__desc">{p.description}</p>
+    <a href="/contact" class="btn btn-primary prod-card__btn">询价</a>
+  </div>
+</article>
+
+<style>
+.prod-card {
+  background: var(--color-card-bg);
+  color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.prod-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+.prod-card__img {
+  position: relative;
+  background: #ddd;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.prod-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.prod-card__category {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-accent);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.prod-card__body {
+  padding: 1.25rem;
+}
+.prod-card__model {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-bg);
+}
+.prod-card__specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+.prod-card__specs li {
+  font-size: 0.8125rem;
+  color: var(--color-surface);
+}
+.prod-card__specs li span {
+  color: var(--color-text-muted);
+  margin-right: 0.35rem;
+}
+.prod-card__specs li span::after {
+  content: ':';
+}
+.prod-card__desc {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.prod-card__btn {
+  width: 100%;
+  font-size: 0.8125rem;
+  padding: 0.6rem 1rem;
+}
+</style>
