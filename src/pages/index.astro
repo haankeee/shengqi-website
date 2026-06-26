@@ -1,7 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroBanner from '../components/HeroBanner.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import AdvantageCard from '../components/AdvantageCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CaseCard from '../components/CaseCard.astro';
+import { advantages } from '../data/advantages';
+import { products } from '../data/products';
+import { cases } from '../data/cases';
+
+const hotProducts = products.slice(0, 3);
+const featuredCases = cases.slice(0, 2);
 ---
-<BaseLayout title="首页">
+
+<BaseLayout title="首页" description="高密市盛起机械科技 — 专业车载储气桶制造商">
   <HeroBanner />
+
+  <!-- 核心优势 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle title="为什么选择盛起" subtitle="三大核心优势，保障您的每一次选择" />
+      <div class="grid-3">
+        {advantages.map((adv) => <AdvantageCard {...adv} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 热销产品 -->
+  <section class="section" style="background: var(--color-surface);">
+    <div class="container">
+      <SectionTitle title="热销产品" subtitle="广泛应用于汽修厂、出租车公司和改装店" />
+      <div class="grid-3">
+        {hotProducts.map((p) => <ProductCard {...p} />)}
+      </div>
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href="/products" class="btn btn-outline">查看全部产品</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作案例 -->
+  <section class="section">
+    <div class="container">
+      <SectionTitle title="合作案例" subtitle="真实安装案例，见证专业品质" />
+      <div class="grid-2" style="gap:2rem;">
+        {featuredCases.map((c) => <CaseCard {...c} />)}
+      </div>
+      <div style="text-align:center; margin-top:2rem;">
+        <a href="/cases" class="btn btn-outline">更多案例</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
