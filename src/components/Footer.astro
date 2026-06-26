@@ -5,7 +5,10 @@ import { siteInfo } from '../data/site';
 <footer class="footer">
   <div class="footer__inner container">
     <div class="footer__brand">
-      <span class="footer__logo">◆ 盛起机械</span>
+      <span class="footer__logo">
+        <span class="footer__logo-icon">◆</span>
+        <span class="footer__logo-text">盛起机械</span>
+      </span>
       <p class="footer__desc">专业车载储气桶制造商，为汽修与改装行业提供安全可靠的储气解决方案。</p>
     </div>
     <div class="footer__info">
@@ -23,7 +26,7 @@ import { siteInfo } from '../data/site';
 
 <style>
 .footer {
-  background: #14171B;
+  background: var(--color-surface);
   border-top: 3px solid var(--color-accent);
   padding: 3rem 0 1.5rem;
   margin-top: 4rem;
@@ -34,10 +37,15 @@ import { siteInfo } from '../data/site';
   gap: 2rem;
 }
 .footer__logo {
-  font-family: var(--font-en);
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--color-accent);
+}
+.footer__logo-icon {
+  font-family: var(--font-en);
+}
+.footer__logo-text {
+  font-family: var(--font-cn);
 }
 .footer__desc {
   margin-top: 0.75rem;

@@ -1,4 +1,5 @@
 ---
+const currentPath = Astro.url.pathname;
 const navItems = [
   { label: '首页', href: '/' },
   { label: '产品中心', href: '/products' },
@@ -15,7 +16,7 @@ const navItems = [
     </a>
     <nav class="header__nav">
       {navItems.map(item => (
-        <a href={item.href} class="header__link">{item.label}</a>
+        <a href={item.href} class={'header__link' + (currentPath === item.href ? ' active' : '')}>{item.label}</a>
       ))}
     </nav>
     <a href="/contact" class="btn btn-primary header__cta">立即询价</a>
@@ -23,6 +24,12 @@ const navItems = [
       <span></span><span></span><span></span>
     </button>
   </div>
+  <nav class="header__mobile-nav" id="mobileNav">
+    {navItems.map(item => (
+      <a href={item.href} class={'header__mobile-link' + (currentPath === item.href ? ' active' : '')}>{item.label}</a>
+    ))}
+    <a href="/contact" class="btn btn-primary header__mobile-cta">立即询价</a>
+  </nav>
 </header>
 
 <style>
@@ -47,15 +54,18 @@ const navItems = [
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-en);
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--color-white);
   white-space: nowrap;
 }
 .header__logo-icon {
+  font-family: var(--font-en);
   color: var(--color-accent);
   font-size: 1.5rem;
+}
+.header__logo-text {
+  font-family: var(--font-cn);
 }
 .header__nav {
   display: flex;
@@ -93,6 +103,43 @@ const navItems = [
   transition: var(--transition);
 }
 
+/* Mobile nav panel */
+.header__mobile-nav {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 0 2rem;
+  background: rgba(26, 29, 34, 0.98);
+  border-bottom: 2px solid var(--color-border);
+}
+.header__mobile-nav--open {
+  display: flex;
+}
+.header__mobile-link {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+.header__mobile-link:hover,
+.header__mobile-link.active {
+  color: var(--color-accent);
+}
+.header__mobile-cta {
+  margin-top: 0.5rem;
+}
+
+/* Burger active state */
+.header__burger--active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.header__burger--active span:nth-child(2) {
+  opacity: 0;
+}
+.header__burger--active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
 @media (max-width: 768px) {
   .header__nav,
   .header__cta {
@@ -103,3 +150,12 @@ const navItems = [
   }
 }
 </style>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger?.addEventListener('click', () => {
+    const isOpen = mobileNav?.classList.toggle('header__mobile-nav--open');
+    burger.classList.toggle('header__burger--active', isOpen);
+  });
+</script>
