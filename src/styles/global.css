@@ -122,3 +122,23 @@ h3 { font-size: 1.25rem; }
   clip: rect(0,0,0,0);
   white-space: nowrap;
 }
+
+/* === Responsive helpers === */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
+  .section {
+    padding: 3rem 0;
+  }
+  .btn {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
