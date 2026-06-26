@@ -18,6 +18,14 @@ export const POST: APIRoute = async ({ request }) => {
     });
   }
 
+  // 验证姓名长度
+  if (name.length < 2 || name.length > 20) {
+    return new Response(JSON.stringify({ error: '姓名长度需在2-20个字符之间' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
   // 验证手机号
   if (!/^1[3-9]\d{9}$/.test(phone)) {
     return new Response(JSON.stringify({ error: '请输入有效的手机号码' }), {
