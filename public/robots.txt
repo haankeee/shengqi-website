@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.shengqimachinery.com/sitemap-index.xml
+
+# 百度爬虫
+User-agent: Baiduspider
+Allow: /
+Disallow: /api/

@@ -3,9 +3,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import CaseCard from '../components/CaseCard.astro';
 import { cases } from '../data/cases';
+
+const caseSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: cases.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'CreativeWork',
+      name: c.title,
+      description: c.description,
+      about: { '@type': 'Product', name: c.product },
+    },
+  })),
+};
 ---
 
-<BaseLayout title="案例展示" description="盛起机械储气桶安装案例">
+<BaseLayout
+  title="案例展示"
+  description="盛起机械车载储气桶安装案例：出租车CNG改装、汽修厂集中供气、驾校LPG双燃料改装等真实应用场景。"
+  keywords="CNG改装案例,储气桶安装,LPG双燃料改装,出租车油改气,汽修厂供气方案"
+  ogType="article"
+  schema={caseSchema}
+>
   <section class="section">
     <div class="container">
       <SectionTitle title="案例展示" subtitle="真实客户，真实场景，真实效果" />

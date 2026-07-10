@@ -3,9 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { siteInfo } from '../data/site';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `联系${siteInfo.shortName}`,
+  description: `填写询价表单，获取${siteInfo.shortName}车载储气桶专属报价方案。我们将在1个工作日内联系您。`,
+};
 ---
 
-<BaseLayout title="联系询价" description="联系盛起机械，获取储气桶报价">
+<BaseLayout
+  title="联系询价"
+  description={`联系${siteInfo.shortName}获取车载储气桶报价。电话：${siteInfo.phone}，邮箱：${siteInfo.email}，地址：${siteInfo.address}。填写在线表单获取专属报价方案。`}
+  keywords="储气桶询价,CNG气瓶报价,LPG储气桶价格,联系盛起机械,储气桶厂家电话"
+  ogType="website"
+  schema={contactSchema}
+>
   <section class="section">
     <div class="container">
       <SectionTitle title="联系询价" subtitle="填写表单，获取专属报价方案" />
@@ -15,19 +28,21 @@ import { siteInfo } from '../data/site';
           <InquiryForm />
         </div>
         <aside class="contact-info">
-          <h3>联系方式</h3>
-          <div class="contact-item">
-            <span class="contact-icon">📍</span>
-            <span>{siteInfo.address}</span>
-          </div>
-          <div class="contact-item">
-            <span class="contact-icon">📞</span>
-            <span>{siteInfo.phone}</span>
-          </div>
-          <div class="contact-item">
-            <span class="contact-icon">✉️</span>
-            <span>{siteInfo.email}</span>
-          </div>
+          <h2>联系方式</h2>
+          <address style="font-style:normal;">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <span>{siteInfo.address}</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📞</span>
+              <span><a href={`tel:${siteInfo.phone}`}>{siteInfo.phone}</a></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">✉️</span>
+              <span><a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a></span>
+            </div>
+          </address>
         </aside>
       </div>
     </div>
@@ -41,7 +56,7 @@ import { siteInfo } from '../data/site';
   gap: 3rem;
   align-items: start;
 }
-.contact-info h3 {
+.contact-info h2 {
   color: var(--color-white);
   margin-bottom: 1.5rem;
   font-size: 1.25rem;
@@ -56,6 +71,13 @@ import { siteInfo } from '../data/site';
   margin-bottom: 1rem;
   color: var(--color-text-muted);
   font-size: 0.9375rem;
+}
+.contact-item a {
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+.contact-item a:hover {
+  color: var(--color-accent);
 }
 
 @media (max-width: 768px) {

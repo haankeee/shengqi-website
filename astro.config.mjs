@@ -1,6 +1,10 @@
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  output: 'static',
+  output: 'server',
+  adapter: vercel(),
   site: 'https://www.shengqimachinery.com',
+  integrations: [sitemap()],
 });

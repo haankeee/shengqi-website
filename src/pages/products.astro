@@ -3,11 +3,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { products } from '../data/products';
+import { siteInfo } from '../data/site';
 
 const categories = [...new Set(products.map(p => p.category))];
+
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: products.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Product',
+      name: `${p.model} — ${p.category}车载储气桶`,
+      description: p.description,
+      image: new URL(p.image, Astro.site).href,
+      manufacturer: {
+        '@type': 'Organization',
+        name: siteInfo.company,
+      },
+    },
+  })),
+};
 ---
 
-<BaseLayout title="产品中心" description="盛起机械车载储气桶全系列产品">
+<BaseLayout
+  title="产品中心"
+  description="盛起机械全系列车载储气桶：CNG压缩天然气储气桶、LPG液化石油气储气桶、压缩空气储气罐。提供多容量压力等级，国家标准认证，支持按需定制。"
+  keywords="CNG储气桶,LPG储气桶,压缩空气储气罐,车载气瓶,天然气钢瓶,车用气瓶型号,储气桶规格"
+  ogType="product"
+  schema={productSchema}
+>
   <section class="section">
     <div class="container">
       <SectionTitle title="产品中心" subtitle="全系列车载储气桶，满足不同改装需求" />
@@ -76,7 +102,6 @@ const categories = [...new Set(products.map(p => p.category))];
 </style>
 
 <script>
-  // 分类切换（仅此一处少量 JS）
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));

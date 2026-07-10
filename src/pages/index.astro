@@ -8,12 +8,32 @@ import CaseCard from '../components/CaseCard.astro';
 import { advantages } from '../data/advantages';
 import { products } from '../data/products';
 import { cases } from '../data/cases';
+import { siteInfo } from '../data/site';
 
 const hotProducts = products.slice(0, 3);
 const featuredCases = cases.slice(0, 2);
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteInfo.company,
+  description: siteInfo.description,
+  url: Astro.site.href,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${Astro.site.href}products/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
 ---
 
-<BaseLayout title="首页" description="高密市盛起机械科技 — 专业车载储气桶制造商">
+<BaseLayout
+  title="首页"
+  description={siteInfo.description}
+  keywords={siteInfo.keywords}
+  ogType="website"
+  schema={pageSchema}
+>
   <HeroBanner />
 
   <!-- 核心优势 -->

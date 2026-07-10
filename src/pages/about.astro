@@ -2,9 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import { siteInfo } from '../data/site';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `关于${siteInfo.shortName}`,
+  description: `${siteInfo.company}是一家专注于车载储气桶研发与制造的高新技术企业，拥有15年以上行业经验，产品通过多项国家标准认证。`,
+};
 ---
 
-<BaseLayout title="关于我们" description={`${siteInfo.company} — 公司介绍`}>
+<BaseLayout
+  title="关于我们"
+  description={`${siteInfo.company} — 专注车载储气桶研发制造15年，位于山东省高密市。产品通过GB/T 17258、GB/T 17259等国家标准认证，年产5000套以上。`}
+  keywords="盛起机械,高密储气桶厂家,车载储气桶制造商,山东气瓶厂家,CNG气瓶生产厂家"
+  ogType="article"
+  schema={aboutSchema}
+>
   <section class="section">
     <div class="container" style="max-width:800px;">
       <SectionTitle title="关于我们" subtitle="安全储气，匠心制造" />
@@ -35,13 +48,19 @@ import { siteInfo } from '../data/site';
           </div>
         </div>
 
-        <h3>资质认证</h3>
+        <h2>资质认证</h2>
         <ul class="about-list">
-          <li>GB/T 17258 车用压缩天然气钢瓶</li>
-          <li>GB/T 17259 车用液化石油气钢瓶</li>
+          <li>GB/T 17258 车用压缩天然气钢瓶国家标准</li>
+          <li>GB/T 17259 车用液化石油气钢瓶国家标准</li>
           <li>TSG 21-2016 固定式压力容器安全技术监察规程</li>
           <li>ISO 9001 质量管理体系认证</li>
         </ul>
+
+        <h2>服务理念</h2>
+        <p style="margin-bottom:1rem;">
+          盛起机械始终以<strong>安全第一、质量为本</strong>为核心理念，每一只储气桶出厂前均经过严格的压力测试和气密性检测。
+          我们不仅提供标准产品，更针对不同车型和使用场景，提供定制化的储气解决方案和安装技术指导。
+        </p>
       </div>
     </div>
   </section>
@@ -83,15 +102,16 @@ import { siteInfo } from '../data/site';
   color: var(--color-text-muted);
   margin-top: 0.5rem;
 }
-.about-body h3 {
+.about-body h2 {
   color: var(--color-white);
   margin-bottom: 1rem;
+  margin-top: 2rem;
   font-size: 1.25rem;
 }
 .about-list {
   list-style: disc;
   padding-left: 1.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 .about-list li {
   margin-bottom: 0.5rem;
